@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f6f7f2" />
+  <title>DukaanSaathi — Your shop, understood</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">द</div><div><strong>DukaanSaathi</strong><span>YOUR SHOP, UNDERSTOOD</span></div></div>
+      <div class="store-switch"><div class="store-avatar">SG</div><div><strong>Sharma General Store</strong><small>Surat, Gujarat</small></div><span class="chevron">⌄</span></div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <a class="nav-item active" href="#overview"><span>◫</span> Overview</a>
+        <a class="nav-item" href="#voice-workspace"><span>◉</span> Voice assistant <em>NEW</em></a>
+        <a class="nav-item" href="#inventory"><span>▦</span> Inventory</a>
+        <a class="nav-item" href="#procurement"><span>↗</span> Procurement</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="help-card"><div class="help-icon">✳</div><strong>Built for busy dukaan owners</strong><p>Speak naturally. Review every change. Stay in control.</p></div><div class="profile"><div class="profile-avatar">KS</div><div><strong>Kishan Sharma</strong><small>Store owner</small></div><span class="dots">•••</span></div></div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar"><div class="mobile-brand"><div class="brand-mark">द</div><strong>DukaanSaathi</strong></div><div class="breadcrumb">Workspace <span>/</span> Overview</div><div class="top-actions"><span class="demo-pill"><i></i> LIVE DEMO DATA</span><button class="icon-button" title="Notifications">♧<b></b></button></div></header>
+      <section class="welcome-row"><div><p class="eyebrow">MONDAY, 30 NOVEMBER 2026 <span class="live-dot"></span></p><h1>Good afternoon, Kishan <span>✳</span></h1><p class="subheading">Here's what needs your attention in the store today.</p></div><button class="outline-button" id="refreshButton">↻ <span>Refresh overview</span></button></section>
+
+      <section class="stats-grid" aria-label="Store overview">
+        <article class="stat-card"><div class="stat-head"><span>Products tracked</span><span class="stat-icon green">▦</span></div><div class="stat-value" id="statProducts">—</div><div class="stat-foot">Across your store catalogue</div></article>
+        <article class="stat-card"><div class="stat-head"><span>Need replenishment</span><span class="stat-icon orange">↗</span></div><div class="stat-value" id="statLow">— <small>items</small></div><div class="stat-foot"><span class="tiny-orange">●</span> At or below reorder level</div></article>
+        <article class="stat-card"><div class="stat-head"><span>Suggested purchase</span><span class="stat-icon blue">₹</span></div><div class="stat-value" id="statPurchase">₹—</div><div class="stat-foot">Based on sample supplier offers</div></article>
+        <article class="stat-card"><div class="stat-head"><span>Expiry watch</span><span class="stat-icon red">◷</span></div><div class="stat-value" id="statExpiry">— <small>batches</small></div><div class="stat-foot">Dates need shopkeeper verification</div></article>
+      </section>
+
+      <section class="voice-card" id="voice-workspace">
+        <div class="voice-copy"><div class="voice-label"><span class="wave-mark">)))</span> YOUR VOICE WORKSPACE</div><h2>Just say what's happening<br/>in your shop.</h2><p>Update stock, check availability or prepare tomorrow's order. Speak in Hindi, Hinglish or English.</p><div class="voice-samples"><span>Try saying</span><button class="sample-chip" data-sample="Aaj 5 packet Maggi aaye">“5 Maggi packets aaye”</button><button class="sample-chip" data-sample="Chawal ke 5 kilo bik gaye">“5 kilo chawal bik gaye”</button><button class="sample-chip" data-sample="Amul milk ke 8 packet bache hain">“Milk ke 8 packet bache”</button></div></div>
+        <div class="voice-control-wrap"><div class="voice-orbit"><div class="orbit-ring ring-one"></div><div class="orbit-ring ring-two"></div><button class="mic-button" id="micButton" aria-label="Start voice input"><span class="mic-glyph">🎙</span></button></div><div class="voice-status" id="voiceStatus">Tap to speak</div><div class="language-select"><label for="languageSelect">Listening language</label><select id="languageSelect"><option value="hi-IN" selected>Hindi / Hinglish</option><option value="en-IN">English (India)</option></select></div><div class="voice-support" id="voiceSupport">Microphone works in supported browsers on localhost or HTTPS.</div></div>
+        <form class="text-fallback" id="commandForm"><span class="fallback-label">OR TYPE A COMMAND</span><div class="command-input-wrap"><input id="commandInput" autocomplete="off" placeholder="e.g. Aaj 10 packet Maggi aaye…"/><button type="submit" aria-label="Submit command">→</button></div></form>
+      </section>
+
+      <section class="work-grid">
+        <article class="panel inventory-panel" id="inventory"><div class="panel-heading"><div><p class="eyebrow">STORE OPERATIONS</p><h3>Inventory overview</h3><p class="panel-subtitle">A quick look at what is moving and what needs attention.</p></div><button class="text-button" id="viewAllButton">View all <span>→</span></button></div><div class="inventory-table-wrap"><table><thead><tr><th>PRODUCT</th><th>AVAILABLE</th><th>REORDER AT</th><th>STATUS</th></tr></thead><tbody id="inventoryRows"><tr><td colspan="4" class="loading-cell">Loading inventory…</td></tr></tbody></table></div><div class="table-legend"><span><i class="legend-dot critical"></i> Reorder now</span><span><i class="legend-dot healthy"></i> Healthy stock</span></div></article>
+        <article class="panel activity-panel"><div class="panel-heading"><div><p class="eyebrow">STORE MEMORY</p><h3>Recent activity</h3></div><span class="activity-live">● Updating</span></div><div class="activity-list" id="activityList"><div class="empty-state">Your confirmed stock updates will appear here.</div></div></article>
+      </section>
+
+      <section class="procurement-section" id="procurement"><div class="section-title"><div><p class="eyebrow">AGENTIC PROCUREMENT</p><h2>Plan your next purchase.</h2><p class="subheading">DukaanSaathi checks stock, prioritises urgent items and prepares a budget-aware basket.</p></div><div class="budget-box"><label for="budgetInput">YOUR SPENDING LIMIT</label><div><span>₹</span><input id="budgetInput" type="number" min="100" max="1000000" value="10000" step="100"/></div></div></div><div class="procurement-card"><div class="procure-intro"><div class="procure-icon">✳</div><div><strong>Let your AI co-pilot prepare the basket</strong><p>Uses demo stock records and illustrative supplier quotations. Review before approving.</p></div></div><button class="primary-button" id="generateButton">Generate purchase plan <span>↗</span></button></div><div class="recommendation-wrap" id="recommendationWrap" hidden></div></section>
+      <footer><span>DUKAANSAATHI · PROTOTYPE</span><span>AI recommends. You decide.</span><span>Sample store data · Not connected to live suppliers</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="confirmModal" hidden><div class="confirm-modal"><button class="modal-close" id="closeModal" aria-label="Close">×</button><div class="modal-icon">✓</div><p class="eyebrow">CHECK BEFORE SAVING</p><h3 id="confirmTitle">Confirm stock update</h3><p id="confirmDescription"></p><div class="before-after" id="beforeAfter"></div><div class="modal-actions"><button class="outline-button" id="cancelUpdate">Cancel</button><button class="primary-button" id="confirmUpdate">Confirm update <span>✓</span></button></div></div></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+services:
+  dukaansaathi:
+    build: .
+    container_name: dukaansaathi-prototype
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    environment:
+      DATABASE_PATH: /app/data/dukaan.db
+    volumes:
+      - dukaansaathi-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  dukaansaathi-data:
